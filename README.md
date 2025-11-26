@@ -31,17 +31,17 @@ The app is designed for both technical and non-technical users:
 
 | **Advanced Filtering & Merging** |
 |:---:|
-| ![Flow 1](screenshots/flow1.png) |
+| ![Flow 1](docs/images/flow1.png) |
 | *Combining "Top Tracks" and "Saved Tracks" with popularity filters to curate a master playlist.* |
 
 | **Visual Inspection & Creation** |
 |:---:|
-| ![Flow 2](screenshots/flow2.png) |
+| ![Flow 2](docs/images/flow2.png) |
 | *Filtering a playlist by artist (e.g., Queen), inspecting the songs visually, and saving to a new playlist.* |
 
 | **Automated Library Cleanup** |
 |:---:|
-| ![Flow 3](screenshots/flow3.png) |
+| ![Flow 3](docs/images/flow3.png) |
 | *Automating library maintenance by removing tracks based on specific durations or popularity scores.* |
 
 
