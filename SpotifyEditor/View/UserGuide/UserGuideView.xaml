@@ -1,0 +1,372 @@
+﻿<Window x:Class="SpotifyEditor.View.UserGuide.UserGuideView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SpotifyEditor.ViewModel.UserGuide"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Height="800" Width="1000"
+        ShowInTaskbar="False"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Foreground="White" 
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:UserGuideViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="AppGreen" Color="#1DB954"/>
+        <SolidColorBrush x:Key="CardBg" Color="#181818"/>
+        <SolidColorBrush x:Key="TextGray" Color="#B3B3B3"/>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Background" Value="#1A1A1A"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid x:Name="GridRoot" Background="{TemplateBinding Background}">
+                            <Track x:Name="PART_Track" IsDirectionReversed="true" Focusable="false">
+                                <Track.Thumb>
+                                    <Thumb x:Name="Thumb">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border BorderBrush="WhiteSmoke" Opacity="0.5" BorderThickness="2" Background="#2e2e2e" CornerRadius="5"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SelectableTextBoxStyle" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TreeViewItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextGray}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <EventSetter Event="MouseLeftButtonUp" Handler="OnTreeViewItemMouseUp"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TreeViewItem">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Name="Bd" Grid.Row="0" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <ToggleButton x:Name="Expander" ClickMode="Press" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Width="20" Height="20" Margin="0,0,5,0" Background="Transparent" BorderThickness="0" Visibility="Collapsed">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="Transparent">
+                                                    <Path x:Name="Arrow" Data="M 4 0 L 8 4 L 4 8" Stroke="White" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                        <Path.RenderTransform>
+                                                            <RotateTransform Angle="0"/>
+                                                        </Path.RenderTransform>
+                                                    </Path>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Trigger.EnterActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="Arrow" Storyboard.TargetProperty="(Path.RenderTransform).(RotateTransform.Angle)" To="90" Duration="0:0:0.5"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.EnterActions>
+                                                        <Trigger.ExitActions>
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetName="Arrow" Storyboard.TargetProperty="(Path.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0:0:0.5"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </Trigger.ExitActions>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+                                    <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" Margin="20,0,0,0" Visibility="Collapsed" Opacity="0">
+                                <ItemsPresenter.LayoutTransform>
+                                    <ScaleTransform x:Name="ScaleHost" ScaleY="0"/>
+                                </ItemsPresenter.LayoutTransform>
+                            </ItemsPresenter>
+
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasItems" Value="true">
+                                <Setter TargetName="Expander" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+
+                            <Trigger Property="IsExpanded" Value="true">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ItemsHost" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                            <DoubleAnimation Storyboard.TargetName="ScaleHost" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.5">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="ItemsHost" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.5"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ScaleHost" Storyboard.TargetProperty="ScaleY" To="0" Duration="0:0:0.5">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="ItemsHost" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.5"/>
+                                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ItemsHost" Storyboard.TargetProperty="Visibility">
+                                                <DiscreteObjectKeyFrame KeyTime="0:0:0.5" Value="{x:Static Visibility.Collapsed}" />
+                                            </ObjectAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E1E1E"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="true">
+                                <Setter TargetName="Bd" Property="Background" Value="#282828"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AppGreen}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="3,0,0,0"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <HierarchicalDataTemplate DataType="{x:Type vm:NavigationItem}" ItemsSource="{Binding Children}">
+            <TextBlock Text="{Binding Title}" VerticalAlignment="Center"/>
+        </HierarchicalDataTemplate>
+
+        <DataTemplate DataType="{x:Type system:String}">
+            <Border Background="{StaticResource CardBg}" CornerRadius="8" Padding="20">
+                <TextBox Text="{Binding}" Style="{StaticResource SelectableTextBoxStyle}" Foreground="#CCC" FontSize="16" />
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:HelpPageViewModel}">
+            <ItemsControl ItemsSource="{Binding Blocks}">
+                <ItemsControl.Resources>
+                    <DataTemplate DataType="{x:Type vm:InlineTextGroup}">
+                        <ItemsControl ItemsSource="{Binding Inlines}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:TextBlockItem}">
+                                    <TextBox Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="{Binding Color}" Margin="0,0,0,15">
+                                        <TextBox.Style>
+                                            <Style TargetType="TextBox" BasedOn="{StaticResource SelectableTextBoxStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsBold}" Value="True">
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsItalic}" Value="True">
+                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBox.Style>
+                                    </TextBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:TextBlockItem}">
+                        <TextBox Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="{Binding Color}" Margin="0,0,0,15">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox" BasedOn="{StaticResource SelectableTextBoxStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBold}" Value="True">
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+                    </DataTemplate>
+
+                    <DataTemplate DataType="{x:Type vm:ImageBlockItem}">
+                        <StackPanel Margin="0,10,0,30">
+                            <Border CornerRadius="10" ClipToBounds="True" HorizontalAlignment="Left">
+                                <Image Source="{Binding ImagePath}" Width="{Binding ImageWidth}" HorizontalAlignment="Left" Stretch="Uniform"/>
+                            </Border>
+                            <TextBox Text="{Binding Caption}" FontSize="12" Foreground="#888" Margin="0,5,0,0" FontStyle="Italic">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource SelectableTextBoxStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Caption}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Caption}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.Resources>
+            </ItemsControl>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border BorderBrush="White" BorderThickness="3" CornerRadius="10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#000000" BorderBrush="#333" BorderThickness="0,0,1,0" CornerRadius="7,0,0,7">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Margin="20,30,20,20">
+                        <TextBlock Text="Orphify" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="User Manual" FontSize="12" Foreground="{StaticResource AppGreen}"/>
+                    </StackPanel>
+
+                    <TreeView x:Name="MainTree" Grid.Row="1" 
+                              ItemsSource="{Binding Items}"
+                              Background="Transparent" 
+                              BorderThickness="0"
+                              SelectedItemChanged="TreeView_SelectedItemChanged">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                    </TreeView>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" 
+                    CornerRadius="0,10,10,0" 
+                    Background="#121212" 
+                    ClipToBounds="True"
+                    Margin="-1,0,0,0">
+                <Grid>
+                    <ScrollViewer 
+                        x:Name="PageScrollViewer"
+                        VerticalScrollBarVisibility="Auto" 
+                                  Margin="0,50,0,10" 
+                                  Padding="40,0,40,30">
+                        <StackPanel>
+                            <TextBox Text="{Binding PageTitle}" 
+                                     FontSize="36" 
+                                     FontWeight="Bold" 
+                                     Margin="0,0,0,30"
+                                     Style="{StaticResource SelectableTextBoxStyle}"/>
+
+                            <ContentControl Content="{Binding CurrentView}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Button Width="30" Height="30"
+                            HorizontalAlignment="Right" 
+                            VerticalAlignment="Top"
+                            Margin="0,10,10,0"
+                            Click="CloseButton_Click"
+                            Background="Transparent"
+                            BorderThickness="0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="ButtonBorder" 
+                                                    Background="Transparent"
+                                                    BorderThickness="2"
+                                                    BorderBrush="White"
+                                                    CornerRadius="8">
+                                                <TextBlock x:Name="ButtonIcon"
+                                                           Text="&#xE8BB;" 
+                                                           FontFamily="Segoe MDL2 Assets"
+                                                           FontSize="12"
+                                                           HorizontalAlignment="Center" 
+                                                           VerticalAlignment="Center"
+                                                           Foreground="#B3B3B3"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ButtonBorder" Property="Background" Value="#33FFFFFF"/>
+                                                    <Setter TargetName="ButtonIcon" Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="ButtonBorder" Property="Background" Value="#55FFFFFF"/>
+                                                    <Setter TargetName="ButtonIcon" Property="FontSize" Value="11"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

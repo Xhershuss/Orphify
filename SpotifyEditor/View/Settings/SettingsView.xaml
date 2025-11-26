@@ -1,0 +1,153 @@
+﻿<Window x:Class="SpotifyEditor.View.Settings.SettingsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:SpotifyEditor.View"
+        xmlns:helpers="clr-namespace:SpotifyEditor.Helpers"
+        mc:Ignorable="d" 
+        Height="350" Width="800"
+        Title="SettingsView"
+        WindowStyle="None"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="SettingsPulsingButtonStyle" TargetType="Button">
+
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="White" BlurRadius="15" ShadowDepth="0" Opacity="0.8"/>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="RenderTransformOrigin" Value="0.5, 0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" 
+                                Background="Transparent"
+                                BorderThickness="3"
+                                BorderBrush="White"
+                                CornerRadius="15">
+                            <TextBlock x:Name="ButtonIcon"
+                                       Text="?" 
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"
+                                       Foreground="#B3B3B3"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#33FFFFFF"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="White"/>
+                                <Setter TargetName="ButtonIcon" Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#55FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                             From="1.0" To="1.15" Duration="0:0:0.8">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                             From="1.0" To="1.15" Duration="0:0:0.8">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="White" BorderThickness="2" CornerRadius="10" MouseDown="Grid_MouseDown">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#1E1E1E" Offset="0.0"/>
+                <GradientStop Color="#181818" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="API SETTINGS" FontSize="24" VerticalAlignment="Center"  Margin="30,0" Foreground="White" FontWeight="Bold"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+                <Button Width="45" Height="45"
+                        Grid.Row="0"
+                        HorizontalAlignment="Right" 
+                        VerticalAlignment="Center"
+                        Margin="0,0,10,0"
+                        Click="HelpButton_Click"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Style="{StaticResource SettingsPulsingButtonStyle}"
+                        ToolTip="Open User Guide"/>
+
+                <Button Grid.Row="2" Content="EXPORT"  Width="120" FontSize="16" Height="40"    
+                        HorizontalAlignment="Right" Command="{Binding Export}"  IsEnabled="{Binding ExportButtonActiveState}" 
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                        Style="{StaticResource ModernButton}" />
+            </StackPanel>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Client ID :" FontSize="24" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="LightGray" FontWeight="DemiBold"/>
+                <TextBlock Text="Client Secret :" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center"  FontSize="24" Foreground="LightGray" FontWeight="DemiBold"/>
+
+                <PasswordBox Width="560" Height="36" Grid.Column="1" Grid.Row="0"   IsEnabled="{Binding ActiveState}" 
+                             helpers:PasswordBoxHelper.BoundPassword="{Binding ClientId, Mode=TwoWay}" Style="{StaticResource ModernPasswordBox}" />
+
+                <PasswordBox Width="560" Height="36" Grid.Column="1" Grid.Row="1"   IsEnabled="{Binding ActiveState}" 
+                             helpers:PasswordBoxHelper.BoundPassword="{Binding ClientSecret, Mode=TwoWay}" Style="{StaticResource ModernPasswordBox}" />
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" >
+                <Button Content="DONE"  Width="120" FontSize="16" Height="40" 
+                        HorizontalAlignment="Right" Command="{Binding AddToLocalFromSettings}"
+                        Style="{StaticResource ModernButton}"  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+
+</Window>
