@@ -1,0 +1,262 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>False</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Assets\Nodes\**" />
+    <Compile Remove="Assets\UserGuide\Nodes\Generator Nodes\**" />
+    <EmbeddedResource Remove="Assets\Nodes\**" />
+    <EmbeddedResource Remove="Assets\UserGuide\Nodes\Generator Nodes\**" />
+    <None Remove="Assets\Nodes\**" />
+    <None Remove="Assets\UserGuide\Nodes\Generator Nodes\**" />
+    <Page Remove="Assets\Nodes\**" />
+    <Page Remove="Assets\UserGuide\Nodes\Generator Nodes\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="View\Nodes\BaseNodeView.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Icons\ClearIcon.png" />
+    <None Remove="Assets\Icons\ResetIcon.png" />
+    <None Remove="Assets\Icons\SaveIcon.png" />
+    <None Remove="Assets\UserGuide\ApiSettings\CreateAppButton.png" />
+    <None Remove="Assets\UserGuide\ApiSettings\CreateAppSettings.png" />
+    <None Remove="Assets\UserGuide\Flow\ConnectingNodes.png" />
+    <None Remove="Assets\UserGuide\Flow\InvalidFlow1.png" />
+    <None Remove="Assets\UserGuide\Flow\InvalidFlow2.png" />
+    <None Remove="Assets\UserGuide\Flow\InvalidFlow3.png" />
+    <None Remove="Assets\UserGuide\Flow\ValidFlow1.png" />
+    <None Remove="Assets\UserGuide\Flow\ValidFlow2.png" />
+    <None Remove="Assets\UserGuide\Flow\ValidFlow3.png" />
+    <None Remove="Assets\UserGuide\Flow\Workspace.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\AddToAPlaylistNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\AddToQueueNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\AddToSavedTracksNode%28YourMusic%29.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\DeleteFromAPlaylistNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\DeleteFromSavedTracksNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\PlaylistCreatorNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\CreatorNodes\PlaylistPreviewer.png" />
+    <None Remove="Assets\UserGuide\Nodes\FilterNodes\AlbumFilterNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\FilterNodes\AlbumReleaseDateFilterNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\FilterNodes\ArtistFilterNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\FilterNodes\PopularityFilterNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\FilterNodes\TrackDurationFilterNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetAlbumNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetArtistNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetPlaylistNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetTrackNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\AlbumGenericList.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\ArtistGenericList.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetAlbumBatchNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistBatchNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistsAlbumsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistsTopTracksNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetNewAlbumReleasesNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetTrackBatchNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetUsersPlaylistsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\Batch\TrackGenericList.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetCurrentUsersPlaylistsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetFollowedArtistsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetRecentlyPlayedTracksNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUserSavedAlbumsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUserSavedTracksNode%28YourMusic%29.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersQueueNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersTopArtistsNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersTopTracksNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\UtilityNodes\InspectorNode.png" />
+    <None Remove="Assets\UserGuide\Nodes\UtilityNodes\RemoveDuplicatesNode.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="View\Nodes\BaseNodeView.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FontAwesome.WPF" Version="4.7.0.9" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <ProjectReference Include="..\Api\Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icons\ClearIcon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\ResetIcon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\SaveIcon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\UserGuide\ApiSettings\CreateAppButton.png" />
+    <Resource Include="Assets\UserGuide\ApiSettings\CreateAppSettings.png" />
+    <Resource Include="Assets\UserGuide\ApiSettings\UserManagement.png" />
+    <Resource Include="Assets\UserGuide\Flow\ConnectingNodes.png" />
+    <Resource Include="Assets\UserGuide\Flow\InvalidFlow1.png" />
+    <Resource Include="Assets\UserGuide\Flow\InvalidFlow2.png" />
+    <Resource Include="Assets\UserGuide\Flow\InvalidFlow3.png" />
+    <Resource Include="Assets\UserGuide\Flow\ValidFlow1.png" />
+    <Resource Include="Assets\UserGuide\Flow\ValidFlow2.png" />
+    <Resource Include="Assets\UserGuide\Flow\ValidFlow3.png" />
+    <Resource Include="Assets\UserGuide\Flow\Workspace.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\AddToAPlaylistNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\AddToQueueNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\AddToSavedTracksNode(YourMusic).png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\DeleteFromAPlaylistNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\DeleteFromSavedTracksNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\PlaylistCreatorNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\CreatorNodes\PlaylistPreviewer.png" />
+    <Resource Include="Assets\UserGuide\Nodes\FilterNodes\AlbumFilterNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\FilterNodes\AlbumReleaseDateFilterNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\FilterNodes\ArtistFilterNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\FilterNodes\PopularityFilterNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\FilterNodes\TrackDurationFilterNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetAlbumNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetArtistNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetPlaylistNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Basic\GetTrackNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\AlbumGenericList.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\ArtistGenericList.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetAlbumBatchNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistBatchNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistsAlbumsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetArtistsTopTracksNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetNewAlbumReleasesNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetTrackBatchNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\GetUsersPlaylistsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\Batch\TrackGenericList.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetCurrentUsersPlaylistsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetFollowedArtistsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetRecentlyPlayedTracksNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUserSavedAlbumsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUserSavedTracksNode(YourMusic).png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersQueueNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersTopArtistsNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\GeneratorNodes\UserSpecific\GetUsersTopTracksNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\UtilityNodes\InspectorNode.png" />
+    <Resource Include="Assets\UserGuide\Nodes\UtilityNodes\RemoveDuplicatesNode.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Update="View\Nodes\Common\PreviewButtonView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\Common\YearSlider.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\Common\TimeDurationSlider.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\Common\ScoreSlider.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\DeleteFromSavedTracksNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\DeleteFromPlaylistNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\AddToPlaylistNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\PlaylistCreatorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\AddToSavedTracksNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\CreatorNodes\AddToQueueNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\FilterNodes\AlbumReleaseDateFilterNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\FilterNodes\AlbumFilterNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\FilterNodes\ArtistFilterNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\FilterNodes\DurationFilterNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\FilterNodes\PopularityFilterNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BasicGeneratorNodes\AlbumGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BasicGeneratorNodes\PlaylistGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BatchGeneratorNodes\UsersPlaylistsGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BatchGeneratorNodes\ArtistsTopTracksGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BatchGeneratorNodes\ArtistsAlbumsGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BatchGeneratorNodes\TrackBatchGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\BatchGeneratorNodes\NewAlbumReleasesGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\UsersFollowedArtistsGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\UserSavedTracksGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\RecentlyPlayedTracksGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\CurrentUsersPlaylistsGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\UsersQueueGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\UserSavedAlbumsGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\GeneratorNodes\UserSpecificGeneratorNodes\UserTopTracksGeneratorNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Nodes\UtilityNodes\RemoveDuplicatesNodeView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Preview\TrackPreviewListView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Settings\SettingsVerifyTransferBoxView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Settings\SettingsTransferBoxView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>

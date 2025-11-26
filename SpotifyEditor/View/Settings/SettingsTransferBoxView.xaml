@@ -1,0 +1,90 @@
+﻿<Window x:Class="SpotifyEditor.View.Settings.SettingsTransferBoxView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:SpotifyEditor.View"
+      xmlns:common="clr-namespace:SpotifyEditor.View.Nodes.Common"
+      xmlns:helpers="clr-namespace:SpotifyEditor.Helpers"
+      mc:Ignorable="d" 
+      Height="280" Width="600"
+      Title="SettingsView"
+       WindowStyle="None"
+        ShowInTaskbar="False"
+         WindowStartupLocation="CenterScreen"
+         AllowsTransparency="True"
+         Background="Transparent"
+
+         ResizeMode="NoResize">
+
+
+    <Border BorderBrush="White" BorderThickness="2" CornerRadius="10"  MouseDown="Grid_MouseDown">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#1E1E1E" Offset="0.0"/>
+                <GradientStop Color="#181818" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Encrypted Export" FontSize="24" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="30,0" Foreground="White" FontWeight="Bold"/>
+
+            <Button x:Name="CloseButton" 
+        Width="20" 
+        Height="20" 
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Top" 
+        Margin="5"
+        Background="Red"
+        Foreground="White"
+        FontWeight="Bold"
+        Content="X"
+        Command="{Binding ClosePage}"
+        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                    CornerRadius="5"    
+                BorderBrush="{TemplateBinding BorderBrush}" 
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Grid Grid.Row="1" >
+
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition Height="100"/>
+                </Grid.RowDefinitions>
+
+
+                <TextBlock Text="Decide a password for your Shared App" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0" Foreground="WhiteSmoke" FontWeight="DemiBold"/>
+
+                <PasswordBox Width="560" Grid.Row="1" HorizontalAlignment="Center" 
+                     helpers:PasswordBoxHelper.BoundPassword="{Binding ExportPassword, Mode=TwoWay}" Style="{StaticResource ModernPasswordBox}" Margin="0,0,0,55" Height="36" VerticalAlignment="Bottom" />
+
+                <TextBlock Text="Without this password, the exported file cannot be opened. Don’t forget it!" Grid.Row="1" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15,20,20,0" Foreground="LightGray" FontWeight="DemiBold"/>
+
+
+            </Grid>
+
+
+            <Button Content="DONE"  Width="120" FontSize="16" Height="40" 
+                Grid.Row="2" HorizontalAlignment="Center" 
+                 Command="{Binding CreateTransfer}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                 Style="{StaticResource ModernButton}" Margin="10,0"/>
+
+        </Grid>
+    </Border>
+
+</Window>
