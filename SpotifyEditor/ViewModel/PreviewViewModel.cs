@@ -104,6 +104,8 @@ namespace SpotifyEditor.ViewModel.Preview
 
             }
 
+
+
             var tracks = DataExecutionContext.DataContextToTrackList(_nodeModel.CachedContext);
 
             for (int i = 0; i < tracks.Count; i++)

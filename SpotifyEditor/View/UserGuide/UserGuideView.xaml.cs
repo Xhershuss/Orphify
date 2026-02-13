@@ -27,7 +27,7 @@ namespace SpotifyEditor.View.UserGuide
         }
 
 
-
+        
         private void OnTreeViewItemMouseUp(object sender, MouseButtonEventArgs e)
         {
 

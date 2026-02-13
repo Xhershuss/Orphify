@@ -208,7 +208,7 @@ namespace SpotifyEditor.ViewModel.UserGuide
 
 
             AddText(userModesPage, "Host Mode", true, 24, "White");
-            AddText(userModesPage, "Designed for the main user who handles the API configuration. The Host manages the technical setup and can share access with up to 25 Guests.\n");
+            AddText(userModesPage, "Designed for the main user who handles the API configuration. The Host manages the technical setup and can share access with up to 5 Guests.\n");
 
 
             AddText(userModesPage, "Guest Mode", true, 24, "White");

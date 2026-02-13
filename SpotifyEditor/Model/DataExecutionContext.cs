@@ -122,8 +122,13 @@ namespace SpotifyEditor.Model
                     case Album album:
                         try
                         {
-                            tracks.AddRange(album.Tracks?.Items ?? new List<Track>());
-                            tracks.ForEach(track => track.Album = album);
+
+                            var albumTracks = album.Tracks?.Items ?? new List<Track>();
+
+             
+                            albumTracks.ForEach(track => track.Album = album);
+
+                            tracks.AddRange(albumTracks);
                         }
                         catch (Exception ex)
                         {

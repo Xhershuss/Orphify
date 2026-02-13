@@ -166,7 +166,7 @@ namespace SpotifyEditor.ViewModel.Nodes
             await Task.WhenAll(tasks);
 
 
-            if (nodes.FirstOrDefault() == _endNode)
+            if (_endNode.IsExecuted)
             {
                 var executionStatusInstance = ExecutionStatusModel.Instance;
                 executionStatusInstance.SetSuccess();
