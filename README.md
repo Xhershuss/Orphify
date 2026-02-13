@@ -55,6 +55,7 @@ The app is designed for both technical and non-technical users:
 ## ⚙️ Installation & Setup
 
 ### Prerequisites
+* **Operating System: Windows 10 / 11** (This application is built with WPF and currently runs exclusively on Windows)
 * **.NET 6.0 Desktop Runtime** (Required to run the app)
 * **.NET 6.0 SDK** (Only required if you want to build/modify the code)
 * **Spotify Premium** (Required for full functionality)
